@@ -1,0 +1,2 @@
+[console_scripts]
+backend-cli = backend_cli.main:app
