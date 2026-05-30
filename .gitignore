@@ -35,6 +35,10 @@ venv.bak/
 .env.local
 .env.*.local
 
+# Credentials and private config files
+**/.pypirc
+%USERPROFILE%/
+
 # Testing and verification outputs
 verify/
 .pytest_cache/
