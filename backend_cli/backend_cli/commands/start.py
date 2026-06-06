@@ -54,16 +54,34 @@ def start_command(
     }[framework]
 
     console.print()
+
+    if is_microservices:
+        env_steps = "\n".join(
+            f"  cp services/{a}_service/.env.example services/{a}_service/.env"
+            for a in apps
+        )
+        next_steps = (
+            f"[bold cyan]Next steps:[/bold cyan]\n"
+            f"  cd {project_name}\n"
+            f"{env_steps}\n"
+            f"  docker compose up --build\n"
+            f"  open http://localhost:8000/api/{apps[0]}/docs"
+        )
+    else:
+        next_steps = (
+            f"[bold cyan]Next steps:[/bold cyan]\n"
+            f"  cd {project_name}\n"
+            f"  cp .env.example .env\n"
+            f"  docker compose up --build\n"
+            f"  open http://localhost:8000/docs"
+        )
+
     console.print(Panel.fit(
         f"[bold green]Project created successfully.[/bold green]\n\n"
         f"[bold]Framework:[/bold] {framework_display}\n"
         f"[bold]Type:[/bold] {'Microservices' if is_microservices else 'Monolith'}\n"
         f"[bold]Project:[/bold] {project_name}\n"
         f"[bold]{'Services' if is_microservices else 'Apps'}:[/bold] {', '.join(apps)}\n\n"
-        f"[bold cyan]Next steps:[/bold cyan]\n"
-        f"  cd {project_name}\n"
-        f"  cp .env.example .env\n"
-        f"  docker compose up --build\n"
-        f"  open http://localhost:8000/api/docs/",
+        f"{next_steps}",
         title="[bold green]backend-cli[/bold green]",
     ))
